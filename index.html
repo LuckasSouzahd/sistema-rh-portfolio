@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de RH — Prévia demonstrativa</title>
+<style>
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#f4f6fb;color:#1c2430}
+header{background:#123a6d;color:#fff;padding:28px 20px}
+main{max-width:960px;margin:0 auto;padding:20px}
+nav button{margin:4px;padding:10px 16px;border:0;border-radius:8px;background:#dbe6f5;cursor:pointer;font-weight:600}
+nav button.ativo{background:#123a6d;color:#fff}
+section{background:#fff;border-radius:12px;padding:20px;margin-top:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e3e8f0;text-align:left}
+.acao{background:#1a7f4b;color:#fff;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;font-weight:700}
+.aviso{background:#fff3cd;border:1px solid #e6c65c;padding:12px;border-radius:8px}
+progress{width:100%;height:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>Sistema de RH</h1>
+<p>DP · RH · ADM — ponto, contracheque, documentos e treinamento</p>
+</header>
+<main>
+<p class="aviso"><strong>Prévia demonstrativa:</strong> simulação no navegador, com dados fictícios. Nenhum dado é enviado a servidor.</p>
+<nav>
+<button data-aba="ponto" class="ativo">Ponto</button>
+<button data-aba="contracheque">Contracheque</button>
+<button data-aba="documentos">Documentos</button>
+<button data-aba="treinamento">Treinamento</button>
+</nav>
+
+<section id="ponto">
+<h2>Registro de ponto</h2>
+<p>Colaborador fictício: Ana Exemplo — Analista de RH</p>
+<p>Horário atual: <strong id="relogio">--:--:--</strong></p>
+<button class="acao" id="bater">Registrar ponto</button>
+<ul id="registros"></ul>
+</section>
+
+<section id="contracheque" hidden>
+<h2>Contracheque (fictício)</h2>
+<table>
+<tr><th>Descrição</th><th>Valor</th></tr>
+<tr><td>Salário base</td><td>R$ 4.500,00</td></tr>
+<tr><td>Vale-transporte</td><td>R$ 220,00</td></tr>
+<tr><td>Descontos</td><td>- R$ 512,30</td></tr>
+<tr><th>Líquido</th><th>R$ 4.207,70</th></tr>
+</table>
+</section>
+
+<section id="documentos" hidden>
+<h2>Documentos</h2>
+<ul>
+<li>Contrato de trabalho — assinado</li>
+<li>Comprovante de residência — recebido</li>
+<li>Certificado de curso — pendente</li>
+</ul>
+<label>Simular envio: <input type="file" id="arquivo"></label>
+<p id="envio"></p>
+</section>
+
+<section id="treinamento" hidden>
+<h2>Treinamento</h2>
+<label><input type="checkbox" class="curso"> Integração da empresa</label><br>
+<label><input type="checkbox" class="curso"> Segurança da informação</label><br>
+<label><input type="checkbox" class="curso"> Atendimento ao colaborador</label>
+<p>Progresso: <span id="pct">0%</span></p>
+<progress id="barra" value="0" max="100"></progress>
+</section>
+
+<p><small>Vitrine de portfólio de Lucas da Silva Souza · Stack do sistema completo: TypeScript e React.</small></p>
+</main>
+<script>
+document.querySelectorAll('nav button').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('ativo')});
+    b.classList.add('ativo');
+    ['ponto','contracheque','documentos','treinamento'].forEach(function(id){
+      document.getElementById(id).hidden = id!==b.dataset.aba;
+    });
+  };
+});
+function tick(){document.getElementById('relogio').textContent=new Date().toLocaleTimeString('pt-BR');}
+setInterval(tick,1000);tick();
+var tipos=['Entrada','Saída para almoço','Retorno do almoço','Saída'],i=0;
+document.getElementById('bater').onclick=function(){
+  var li=document.createElement('li');
+  li.textContent=tipos[i%tipos.length]+' registrada às '+new Date().toLocaleTimeString('pt-BR');
+  document.getElementById('registros').appendChild(li);i++;
+};
+document.getElementById('arquivo').onchange=function(e){
+  if(e.target.files[0])document.getElementById('envio').textContent='Arquivo selecionado (simulação): '+e.target.files[0].name;
+};
+document.querySelectorAll('.curso').forEach(function(c){c.onchange=function(){
+  var total=document.querySelectorAll('.curso').length;
+  var feitos=document.querySelectorAll('.curso:checked').length;
+  var p=Math.round(feitos/total*100);
+  document.getElementById('barra').value=p;
+  document.getElementById('pct').textContent=p+'%';
+};});
+</script>
+</body>
+</html>
